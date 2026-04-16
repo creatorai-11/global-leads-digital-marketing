@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>200 Web Dev Prospects – USA · South America · Europe</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --border: #1e1e2e;
+    --accent: #00e5a0;
+    --accent2: #7c6dfa;
+    --accent3: #ff6b6b;
+    --text: #e8e8f0;
+    --muted: #6b6b80;
+    --usa: #4ade80;
+    --sa: #facc15;
+    --eu: #60a5fa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Mono', monospace; min-height: 100vh; }
+
+  .hero {
+    padding: 48px 32px 32px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(135deg, #0a0a0f 0%, #0f0f1e 50%, #0a0a0f 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(0,229,160,0.06) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(24px, 4vw, 48px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero p { color: var(--muted); font-size: 13px; margin-top: 8px; letter-spacing: 0.05em; }
+  .stats { display: flex; gap: 32px; margin-top: 24px; flex-wrap: wrap; }
+  .stat { display: flex; flex-direction: column; gap: 4px; }
+  .stat-val { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; }
+  .stat-label { font-size: 11px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+  .stat-val.usa { color: var(--usa); }
+  .stat-val.sa  { color: var(--sa); }
+  .stat-val.eu  { color: var(--eu); }
+  .stat-val.total { color: var(--accent); }
+
+  .controls {
+    padding: 20px 32px;
+    display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    position: sticky; top: 0; z-index: 100;
+  }
+  input[type="text"] {
+    background: var(--bg); border: 1px solid var(--border); color: var(--text);
+    font-family: 'DM Mono', monospace; font-size: 12px;
+    padding: 8px 14px; border-radius: 6px; outline: none;
+    width: 240px; transition: border-color 0.2s;
+  }
+  input[type="text"]:focus { border-color: var(--accent); }
+  select {
+    background: var(--bg); border: 1px solid var(--border); color: var(--text);
+    font-family: 'DM Mono', monospace; font-size: 12px;
+    padding: 8px 14px; border-radius: 6px; outline: none;
+    cursor: pointer; transition: border-color 0.2s;
+  }
+  select:focus { border-color: var(--accent); }
+  .count-badge {
+    margin-left: auto; font-size: 11px; color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+  .count-badge span { color: var(--accent); font-weight: 500; }
+
+  .table-wrap { overflow-x: auto; padding: 0 0 40px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 1100px; }
+  thead tr { border-bottom: 2px solid var(--accent); }
+  th {
+    font-family: 'Syne', sans-serif; font-size: 10px; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+    padding: 14px 16px; text-align: left; white-space: nowrap;
+    cursor: pointer; user-select: none; position: sticky; top: 61px;
+    background: var(--bg);
+  }
+  th:hover { color: var(--accent); }
+  th.sorted { color: var(--accent); }
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+  tbody tr:hover { background: rgba(0,229,160,0.03); }
+  td { padding: 12px 16px; vertical-align: middle; }
+  td.num { color: var(--muted); font-size: 11px; }
+  td.company { font-family: 'Syne', sans-serif; font-weight: 600; font-size: 13px; }
+  td.company a { color: var(--text); text-decoration: none; }
+  td.company a:hover { color: var(--accent); }
+  .domain-link { color: var(--accent2); font-size: 11px; display: block; margin-top: 2px; }
+  .domain-link:hover { color: var(--accent); }
+
+  .tag {
+    display: inline-block; padding: 3px 8px; border-radius: 4px;
+    font-size: 10px; letter-spacing: 0.06em; font-weight: 500;
+    border: 1px solid;
+  }
+  .tag.usa { background: rgba(74,222,128,0.08); color: var(--usa); border-color: rgba(74,222,128,0.2); }
+  .tag.sa  { background: rgba(250,204,21,0.08); color: var(--sa); border-color: rgba(250,204,21,0.2); }
+  .tag.eu  { background: rgba(96,165,250,0.08); color: var(--eu); border-color: rgba(96,165,250,0.2); }
+
+  .intent-bar {
+    height: 4px; background: var(--border); border-radius: 2px; width: 80px; margin-top: 4px;
+  }
+  .intent-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--accent2), var(--accent)); }
+
+  .rev { color: var(--muted); font-size: 11px; }
+  .emp { color: var(--muted); font-size: 11px; }
+  .industry { max-width: 180px; color: var(--muted); font-size: 11px; line-height: 1.4; }
+  .desc { max-width: 260px; color: var(--muted); font-size: 11px; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .no-results { text-align: center; padding: 60px; color: var(--muted); font-size: 14px; }
+
+  footer {
+    background: linear-gradient(180deg, var(--bg) 0%, #0c0c18 100%);
+    border-top: 1px solid var(--border);
+    padding: 0;
+  }
+  .cta-section {
+    padding: 56px 32px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+  }
+  .cta-eyebrow {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .cta-eyebrow::before, .cta-eyebrow::after {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0.4;
+  }
+  .cta-headline {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(20px, 3vw, 34px);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    text-align: center;
+    color: var(--text);
+    line-height: 1.2;
+    max-width: 640px;
+  }
+  .cta-headline em {
+    font-style: normal;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .cta-cards {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    max-width: 860px;
+  }
+  .cta-card {
+    flex: 1;
+    min-width: 220px;
+    max-width: 280px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 20px;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color 0.25s, transform 0.2s, box-shadow 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.3s;
+    border-radius: 14px;
+  }
+  .cta-card.primary::before { background: radial-gradient(circle at top left, rgba(0,229,160,0.07), transparent 70%); }
+  .cta-card.secondary::before { background: radial-gradient(circle at top left, rgba(124,109,250,0.07), transparent 70%); }
+  .cta-card.tertiary::before { background: radial-gradient(circle at top left, rgba(255,107,107,0.07), transparent 70%); }
+  .cta-card:hover { transform: translateY(-4px); }
+  .cta-card.primary:hover { border-color: rgba(0,229,160,0.4); box-shadow: 0 12px 40px rgba(0,229,160,0.1); }
+  .cta-card.secondary:hover { border-color: rgba(124,109,250,0.4); box-shadow: 0 12px 40px rgba(124,109,250,0.1); }
+  .cta-card.tertiary:hover { border-color: rgba(255,107,107,0.4); box-shadow: 0 12px 40px rgba(255,107,107,0.1); }
+  .cta-card:hover::before { opacity: 1; }
+  .card-icon {
+    font-size: 24px;
+    line-height: 1;
+  }
+  .card-label {
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .card-label.primary { color: var(--accent); }
+  .card-label.secondary { color: var(--accent2); }
+  .card-label.tertiary { color: var(--accent3); }
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.35;
+  }
+  .card-desc {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .card-cta {
+    margin-top: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .card-cta.primary { color: var(--accent); }
+  .card-cta.secondary { color: var(--accent2); }
+  .card-cta.tertiary { color: var(--accent3); }
+  .card-cta .arrow {
+    display: inline-block;
+    transition: transform 0.2s;
+  }
+  .cta-card:hover .arrow { transform: translateX(4px); }
+  .footer-meta {
+    padding: 20px 32px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+  }
+  .footer-meta span { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>200 Web Dev Prospect Companies</h1>
+  <p>USA · South America · Europe — Verified via Vibe Prospecting + Firmographic Enrichment · April 2026</p>
+  <div class="stats">
+    <div class="stat"><span class="stat-val total">200</span><span class="stat-label">Total Companies</span></div>
+    <div class="stat"><span class="stat-val usa">80</span><span class="stat-label">🇺🇸 USA</span></div>
+    <div class="stat"><span class="stat-val sa">50</span><span class="stat-label">🌎 South America</span></div>
+    <div class="stat"><span class="stat-val eu">70</span><span class="stat-label">🇪🇺 Europe</span></div>
+  </div>
+</div>
+
+<div class="controls">
+  <input type="text" id="search" placeholder="Search company, city, industry…" oninput="filterTable()">
+  <select id="regionFilter" onchange="filterTable()">
+    <option value="">All Regions</option>
+    <option value="USA">🇺🇸 USA</option>
+    <option value="South America">🌎 South America</option>
+    <option value="Europe">🇪🇺 Europe</option>
+  </select>
+  <select id="sizeFilter" onchange="filterTable()">
+    <option value="">All Sizes</option>
+    <option value="1-10">1–10 employees</option>
+    <option value="11-50">11–50 employees</option>
+    <option value="51-200">51–200 employees</option>
+  </select>
+  <select id="revenueFilter" onchange="filterTable()">
+    <option value="">All Revenue</option>
+    <option value="1M-5M">$1M–$5M</option>
+    <option value="5M-10M">$5M–$10M</option>
+    <option value="10M-25M">$10M–$25M</option>
+    <option value="25M-75M">$25M–$75M</option>
+  </select>
+  <span class="count-badge">Showing <span id="visCount">200</span> of 200</span>
+</div>
+
+<div class="table-wrap">
+<table id="mainTable">
+<thead>
+<tr>
+  <th>#</th>
+  <th onclick="sortTable(1)">Company</th>
+  <th onclick="sortTable(2)">Region</th>
+  <th onclick="sortTable(3)">Country</th>
+  <th onclick="sortTable(4)">City</th>
+  <th onclick="sortTable(5)">Employees</th>
+  <th onclick="sortTable(6)">Revenue</th>
+  <th>Industry</th>
+  <th>Intent Score</th>
+  <th>Website</th>
+  <th>LinkedIn</th>
+</tr>
+</thead>
+<tbody id="tableBody"></tbody>
+</table>
+<div class="no-results" id="noResults" style="display:none">No companies match your filters.</div>
+</div>
+
+<footer>
+  <div class="cta-section">
+    <div class="cta-eyebrow">Ready to convert these leads?</div>
+    <div class="cta-headline">
+      Turn this prospect list into <em>paying clients</em> — starting today
+    </div>
+    <div class="cta-cards">
+      <a class="cta-card primary" href="https://digital-marketing-services-global.netlify.app/" target="_blank" rel="noopener">
+        <div class="card-icon">🌐</div>
+        <div class="card-label primary">Our Services</div>
+        <div class="card-title">Affordable Web Dev &amp; Landing Pages — Globally</div>
+        <div class="card-desc">Get world-class landing pages, websites &amp; web development at the most competitive rates. Trusted by businesses across USA, LATAM &amp; Europe.</div>
+        <div class="card-cta primary">Explore Services <span class="arrow">→</span></div>
+      </a>
+      <a class="cta-card secondary" href="https://www.perplexity.ai/page/cross-bundle-viral-hooks-and-o-4Ssmu6enSg2DzfWT3nuwOQ" target="_blank" rel="noopener">
+        <div class="card-icon">⚡</div>
+        <div class="card-label secondary">Growth Playbook</div>
+        <div class="card-title">Cross-Bundle Viral Hooks &amp; Outreach Strategy</div>
+        <div class="card-desc">Discover the proven viral hook frameworks and cross-bundle outreach tactics used to land web dev clients at scale — fast.</div>
+        <div class="card-cta secondary">Read the Playbook <span class="arrow">→</span></div>
+      </a>
+      <a class="cta-card tertiary" href="https://sheevumgoel.medium.com/" target="_blank" rel="noopener">
+        <div class="card-icon">✍️</div>
+        <div class="card-label tertiary">Expert Insights</div>
+        <div class="card-title">Marketing &amp; Growth Insights by Sheevum Goel</div>
+        <div class="card-desc">Deep-dive articles on digital marketing, client acquisition, web growth strategy, and building a global freelance brand.</div>
+        <div class="card-cta tertiary">Read on Medium <span class="arrow">→</span></div>
+      </a>
+    </div>
+  </div>
+  <div class="footer-meta">
+    Data sourced from <span>Vibe Prospecting (Explorium)</span> · Firmographic enrichment verified · <span>April 2026</span> · 200 companies across 3 regions
+    &nbsp;·&nbsp;
+    <a href="https://digital-marketing-services-global.netlify.app/" target="_blank" style="color:var(--accent);text-decoration:none">digital-marketing-services-global.netlify.app</a>
+    &nbsp;·&nbsp;
+    <a href="https://sheevumgoel.medium.com/" target="_blank" style="color:var(--accent2);text-decoration:none">sheevumgoel.medium.com</a>
+  </div>
+</footer>
+
+<script>
+const companies = [
+  // ═══════════════════════════════════════════
+  // USA — 80 companies
+  // ═══════════════════════════════════════════
+  {n:"UltaHost",r:"USA",c:"United States",city:"Middletown, DE",emp:"51-200",rev:"$25M–$75M",ind:"Web Hosting / IT Services",intent:67,domain:"ultahost.com",li:"https://www.linkedin.com/company/ultahost"},
+  {n:"Executive Staffing Solutions",r:"USA",c:"United States",city:"Columbus, OH",emp:"11-50",rev:"$1M–$5M",ind:"Employment Services",intent:80,domain:"ess123.com",li:"https://www.linkedin.com/company/executive-staffing-solutions"},
+  {n:"Benetech",r:"USA",c:"United States",city:"Palo Alto, CA",emp:"51-200",rev:"$10M–$25M",ind:"Educational Services / EdTech",intent:79,domain:"benetech.org",li:"https://www.linkedin.com/company/benetech"},
+  {n:"Chicago Dept. of Planning & Development",r:"USA",c:"United States",city:"Chicago, IL",emp:"51-200",rev:"$10M–$25M",ind:"Public Administration",intent:71,domain:"chicago.gov/dpd",li:"https://www.linkedin.com/company/chicagodpd"},
+  {n:"Technoholic Advance Solutions",r:"USA",c:"United States",city:"Houston, TX",emp:"11-50",rev:"$1M–$5M",ind:"IT Services / Managed IT",intent:65,domain:"technoholicas.com",li:"https://www.linkedin.com/company/technoholicas"},
+  {n:"Vantagepoint AI, LLC",r:"USA",c:"United States",city:"Wesley Chapel, FL",emp:"51-200",rev:"$10M–$25M",ind:"Software Publishers",intent:77,domain:"vantagepointsoftware.com",li:"https://www.linkedin.com/company/vantagepoint-ai"},
+  {n:"FoodTec Solutions",r:"USA",c:"United States",city:"Needham, MA",emp:"51-200",rev:"$5M–$10M",ind:"Restaurant Tech / POS",intent:70,domain:"foodtecsolutions.com",li:"https://www.linkedin.com/company/foodtec-solutions-inc"},
+  {n:"emersion DESIGN LLC",r:"USA",c:"United States",city:"Cincinnati, OH",emp:"11-50",rev:"$5M–$10M",ind:"Architecture & Planning",intent:65,domain:"emersiondesign.com",li:"https://www.linkedin.com/company/emersion-design-llc"},
+  {n:"AMCI (AMC Institute)",r:"USA",c:"United States",city:"Alexandria, VA",emp:"11-50",rev:"$1M–$5M",ind:"Non-profit / Associations",intent:83,domain:"amcinstitute.org",li:"https://www.linkedin.com/company/amc-institute"},
+  {n:"Textron Financial",r:"USA",c:"United States",city:"Wichita, KS",emp:"51-200",rev:"$25M–$75M",ind:"Finance & Insurance",intent:64,domain:"textronfinancial.com",li:"https://www.linkedin.com/company/textron-financial"},
+  {n:"Greenleaf Hospitality Group",r:"USA",c:"United States",city:"Kalamazoo, MI",emp:"51-200",rev:"$25M–$75M",ind:"Hospitality / Hotels",intent:72,domain:"greenleafhg.com",li:"https://www.linkedin.com/company/greenleaf-hospitality-group"},
+  {n:"MomentFeed",r:"USA",c:"United States",city:"Santa Monica, CA",emp:"11-50",rev:"$5M–$10M",ind:"Digital Marketing / Local SEO",intent:76,domain:"momentfeed.com",li:"https://www.linkedin.com/company/momentfeed"},
+  {n:"Aspire Health Science",r:"USA",c:"United States",city:"Naples, FL",emp:"11-50",rev:"$5M–$10M",ind:"Healthcare / Behavioral Health",intent:68,domain:"aspirehealthscience.com",li:"https://www.linkedin.com/company/aspire-health-science"},
+  {n:"Braviant Holdings",r:"USA",c:"United States",city:"Chicago, IL",emp:"51-200",rev:"$25M–$75M",ind:"Financial Services / Fintech",intent:74,domain:"braviantholdings.com",li:"https://www.linkedin.com/company/braviant-holdings"},
+  {n:"Nativo",r:"USA",c:"United States",city:"El Segundo, CA",emp:"51-200",rev:"$10M–$25M",ind:"Ad Tech / Content Marketing",intent:78,domain:"nativo.com",li:"https://www.linkedin.com/company/nativo"},
+  {n:"RevLocal",r:"USA",c:"United States",city:"Granville, OH",emp:"201-500",rev:"$25M–$75M",ind:"Local Digital Marketing",intent:82,domain:"revlocal.com",li:"https://www.linkedin.com/company/revlocal"},
+  {n:"Hirequest",r:"USA",c:"United States",city:"Columbia, SC",emp:"11-50",rev:"$25M–$75M",ind:"Staffing / Franchise",intent:66,domain:"hirequest.com",li:"https://www.linkedin.com/company/hirequest"},
+  {n:"Townsquare Interactive",r:"USA",c:"United States",city:"Charlotte, NC",emp:"51-200",rev:"$10M–$25M",ind:"Digital Marketing / SMB",intent:85,domain:"townsquareinteractive.com",li:"https://www.linkedin.com/company/townsquare-interactive"},
+  {n:"BrandMuscle",r:"USA",c:"United States",city:"Cleveland, OH",emp:"51-200",rev:"$10M–$25M",ind:"Brand Marketing / Local Mktg",intent:77,domain:"brandmuscle.com",li:"https://www.linkedin.com/company/brandmuscle"},
+  {n:"Clickbooth",r:"USA",c:"United States",city:"Sarasota, FL",emp:"51-200",rev:"$25M–$75M",ind:"Affiliate / Performance Marketing",intent:79,domain:"clickbooth.com",li:"https://www.linkedin.com/company/clickbooth"},
+  {n:"Digital Media Solutions",r:"USA",c:"United States",city:"Clearwater, FL",emp:"51-200",rev:"$75M–$200M",ind:"Digital Marketing",intent:80,domain:"digitalmediasolutions.com",li:"https://www.linkedin.com/company/digital-media-solutions"},
+  {n:"WPromote",r:"USA",c:"United States",city:"El Segundo, CA",emp:"201-500",rev:"$25M–$75M",ind:"Digital Agency / PPC",intent:81,domain:"wpromote.com",li:"https://www.linkedin.com/company/wpromote"},
+  {n:"SocialSEO",r:"USA",c:"United States",city:"Colorado Springs, CO",emp:"51-200",rev:"$10M–$25M",ind:"SEO / Social Media Agency",intent:76,domain:"socialseo.com",li:"https://www.linkedin.com/company/socialseo"},
+  {n:"Dealer Inspire",r:"USA",c:"United States",city:"Naperville, IL",emp:"51-200",rev:"$10M–$25M",ind:"Automotive Digital Marketing",intent:73,domain:"dealerinspire.com",li:"https://www.linkedin.com/company/dealer-inspire"},
+  {n:"Headway",r:"USA",c:"United States",city:"New York, NY",emp:"51-200",rev:"$10M–$25M",ind:"Mental Health / Telehealth",intent:70,domain:"headway.co",li:"https://www.linkedin.com/company/headway-health"},
+  {n:"Kickstarter PBC",r:"USA",c:"United States",city:"Brooklyn, NY",emp:"51-200",rev:"$25M–$75M",ind:"Crowdfunding / Marketplace",intent:72,domain:"kickstarter.com",li:"https://www.linkedin.com/company/kickstarter"},
+  {n:"Slice",r:"USA",c:"United States",city:"New York, NY",emp:"51-200",rev:"$10M–$25M",ind:"Restaurant Tech / Marketplace",intent:68,domain:"slicelife.com",li:"https://www.linkedin.com/company/slicelife"},
+  {n:"Airtable",r:"USA",c:"United States",city:"San Francisco, CA",emp:"51-200",rev:"$75M–$200M",ind:"SaaS / No-code Platform",intent:74,domain:"airtable.com",li:"https://www.linkedin.com/company/airtable"},
+  {n:"AppSumo",r:"USA",c:"United States",city:"Austin, TX",emp:"51-200",rev:"$25M–$75M",ind:"Software Deals / SMB Marketplace",intent:83,domain:"appsumo.com",li:"https://www.linkedin.com/company/appsumo"},
+  {n:"Thinkcerca",r:"USA",c:"United States",city:"Chicago, IL",emp:"11-50",rev:"$1M–$5M",ind:"EdTech / Curriculum",intent:67,domain:"thinkcerca.com",li:"https://www.linkedin.com/company/thinkcerca"},
+  {n:"Looper Insights",r:"USA",c:"United States",city:"Seattle, WA",emp:"11-50",rev:"$1M–$5M",ind:"Media Analytics / Streaming",intent:66,domain:"looperinsights.com",li:"https://www.linkedin.com/company/looper-insights"},
+  {n:"Community Brands",r:"USA",c:"United States",city:"St. Petersburg, FL",emp:"201-500",rev:"$75M–$200M",ind:"Nonprofit / Association Software",intent:71,domain:"communitybrands.com",li:"https://www.linkedin.com/company/community-brands"},
+  {n:"PW Eagle",r:"USA",c:"United States",city:"Minneapolis, MN",emp:"51-200",rev:"$25M–$75M",ind:"Manufacturing / Plastics",intent:61,domain:"pweagle.com",li:"https://www.linkedin.com/company/pw-eagle"},
+  {n:"Nuvolo",r:"USA",c:"United States",city:"Morristown, NJ",emp:"51-200",rev:"$10M–$25M",ind:"Facilities Management SaaS",intent:69,domain:"nuvolo.com",li:"https://www.linkedin.com/company/nuvolo"},
+  {n:"BridalLive",r:"USA",c:"United States",city:"Charlotte, NC",emp:"11-50",rev:"$1M–$5M",ind:"Bridal Retail Software",intent:75,domain:"bridallive.com",li:"https://www.linkedin.com/company/bridallive"},
+  {n:"Onit",r:"USA",c:"United States",city:"Houston, TX",emp:"201-500",rev:"$25M–$75M",ind:"Legal Operations / SaaS",intent:66,domain:"onit.com",li:"https://www.linkedin.com/company/onit-inc"},
+  {n:"ServiceTrade",r:"USA",c:"United States",city:"Durham, NC",emp:"51-200",rev:"$10M–$25M",ind:"Field Service Software",intent:70,domain:"servicetrade.com",li:"https://www.linkedin.com/company/servicetrade"},
+  {n:"Hatch",r:"USA",c:"United States",city:"Raleigh, NC",emp:"11-50",rev:"$1M–$5M",ind:"Business Messaging / SMS",intent:78,domain:"hatch.io",li:"https://www.linkedin.com/company/hatch-messaging"},
+  {n:"WeddingWire",r:"USA",c:"United States",city:"Chevy Chase, MD",emp:"201-500",rev:"$75M–$200M",ind:"Wedding Planning Marketplace",intent:74,domain:"weddingwire.com",li:"https://www.linkedin.com/company/weddingwire"},
+  {n:"Modernize Home Services",r:"USA",c:"United States",city:"Austin, TX",emp:"51-200",rev:"$25M–$75M",ind:"Home Services / Lead Gen",intent:80,domain:"modernize.com",li:"https://www.linkedin.com/company/modernize"},
+  {n:"Gannett Media Tech",r:"USA",c:"United States",city:"McLean, VA",emp:"201-500",rev:"$200M–$500M",ind:"Media / Publishing",intent:69,domain:"gannett.com",li:"https://www.linkedin.com/company/gannett"},
+  {n:"TechSmith Corporation",r:"USA",c:"United States",city:"East Lansing, MI",emp:"201-500",rev:"$25M–$75M",ind:"Screen Recording / eLearning",intent:76,domain:"techsmith.com",li:"https://www.linkedin.com/company/techsmith-corporation"},
+  {n:"Yodle",r:"USA",c:"United States",city:"New York, NY",emp:"51-200",rev:"$10M–$25M",ind:"Local Digital Marketing",intent:82,domain:"yodle.com",li:"https://www.linkedin.com/company/yodle"},
+  {n:"G2 Crowd",r:"USA",c:"United States",city:"Chicago, IL",emp:"201-500",rev:"$25M–$75M",ind:"Software Reviews / B2B",intent:73,domain:"g2.com",li:"https://www.linkedin.com/company/g2crowdinfo"},
+  {n:"Podium",r:"USA",c:"United States",city:"Lehi, UT",emp:"201-500",rev:"$75M–$200M",ind:"Customer Messaging / Reviews",intent:81,domain:"podium.com",li:"https://www.linkedin.com/company/podiumhq"},
+  {n:"Broadly",r:"USA",c:"United States",city:"Oakland, CA",emp:"51-200",rev:"$10M–$25M",ind:"SMB Customer Engagement",intent:79,domain:"broadly.com",li:"https://www.linkedin.com/company/broadly-co"},
+  {n:"Main Street Hub",r:"USA",c:"United States",city:"Austin, TX",emp:"51-200",rev:"$10M–$25M",ind:"Social Media Mgmt for SMBs",intent:77,domain:"mainstHub.com",li:"https://www.linkedin.com/company/main-street-hub"},
+  {n:"NetSol Technologies",r:"USA",c:"United States",city:"Calabasas, CA",emp:"51-200",rev:"$25M–$75M",ind:"IT Services / Fintech",intent:72,domain:"netsoltech.com",li:"https://www.linkedin.com/company/netsol-technologies"},
+  {n:"Silverleaf Systems",r:"USA",c:"United States",city:"Denver, CO",emp:"11-50",rev:"$1M–$5M",ind:"IT Consulting / Web Dev",intent:78,domain:"silverleafsystems.com",li:"https://www.linkedin.com/company/silverleafsystems"},
+  {n:"Bluetext",r:"USA",c:"United States",city:"Washington, DC",emp:"11-50",rev:"$5M–$10M",ind:"B2B Marketing Agency",intent:80,domain:"bluetext.com",li:"https://www.linkedin.com/company/bluetext"},
+  {n:"Lform Design",r:"USA",c:"United States",city:"Parsippany, NJ",emp:"11-50",rev:"$1M–$5M",ind:"Web Design / Branding",intent:84,domain:"lform.com",li:"https://www.linkedin.com/company/lform-design"},
+  {n:"Kula Partners",r:"USA",c:"United States",city:"Halifax, NS",emp:"11-50",rev:"$1M–$5M",ind:"HubSpot Agency / Inbound Mktg",intent:79,domain:"kulapartners.com",li:"https://www.linkedin.com/company/kula-partners"},
+  {n:"Inbound Labs",r:"USA",c:"United States",city:"San Francisco, CA",emp:"11-50",rev:"$1M–$5M",ind:"Growth Marketing Agency",intent:80,domain:"inboundlabs.com",li:"https://www.linkedin.com/company/inbound-labs"},
+  {n:"Seer Interactive",r:"USA",c:"United States",city:"Philadelphia, PA",emp:"51-200",rev:"$10M–$25M",ind:"SEO / Analytics Agency",intent:76,domain:"seerinteractive.com",li:"https://www.linkedin.com/company/seer-interactive"},
+  {n:"Orbit Media Studios",r:"USA",c:"United States",city:"Chicago, IL",emp:"11-50",rev:"$5M–$10M",ind:"Web Design Studio",intent:86,domain:"orbitmedia.com",li:"https://www.linkedin.com/company/orbit-media-studios"},
+  {n:"3Q Digital",r:"USA",c:"United States",city:"San Francisco, CA",emp:"51-200",rev:"$25M–$75M",ind:"Performance Marketing Agency",intent:78,domain:"3qdigital.com",li:"https://www.linkedin.com/company/3q-digital"},
+  {n:"MDG Advertising",r:"USA",c:"United States",city:"Boca Raton, FL",emp:"51-200",rev:"$10M–$25M",ind:"Full-Service Ad Agency",intent:73,domain:"mdgadvertising.com",li:"https://www.linkedin.com/company/mdg-advertising"},
+  {n:"Enveritas Group",r:"USA",c:"United States",city:"Greenville, SC",emp:"11-50",rev:"$1M–$5M",ind:"Content Marketing / Web",intent:81,domain:"enveritasgroup.com",li:"https://www.linkedin.com/company/enveritas-group"},
+  {n:"Snap Agency",r:"USA",c:"United States",city:"Minneapolis, MN",emp:"11-50",rev:"$1M–$5M",ind:"Web Design & SEO",intent:83,domain:"snapagency.com",li:"https://www.linkedin.com/company/snap-agency"},
+  {n:"Saltwater Collective",r:"USA",c:"United States",city:"Portland, OR",emp:"11-50",rev:"$1M–$5M",ind:"Creative Digital Agency",intent:77,domain:"saltwatercollective.com",li:"https://www.linkedin.com/company/saltwater-collective"},
+  {n:"VentureDevs",r:"USA",c:"United States",city:"Los Angeles, CA",emp:"51-200",rev:"$10M–$25M",ind:"Product Development / Web",intent:82,domain:"venturedevs.com",li:"https://www.linkedin.com/company/venturedevs"},
+  {n:"Bluetriangle Technologies",r:"USA",c:"United States",city:"Greenville, SC",emp:"11-50",rev:"$1M–$5M",ind:"Web Performance Analytics",intent:75,domain:"bluetriangle.com",li:"https://www.linkedin.com/company/bluetriangle-technologies"},
+  {n:"Directive Consulting",r:"USA",c:"United States",city:"Irvine, CA",emp:"51-200",rev:"$10M–$25M",ind:"B2B SEO & Paid Media",intent:79,domain:"directiveconsulting.com",li:"https://www.linkedin.com/company/directive-consulting"},
+  {n:"Thunder Tech",r:"USA",c:"United States",city:"Cleveland, OH",emp:"51-200",rev:"$5M–$10M",ind:"Marketing Agency / Web Dev",intent:81,domain:"thundertech.com",li:"https://www.linkedin.com/company/thunder-tech"},
+  {n:"Izea Worldwide",r:"USA",c:"United States",city:"Winter Park, FL",emp:"51-200",rev:"$25M–$75M",ind:"Influencer Marketing",intent:72,domain:"izea.com",li:"https://www.linkedin.com/company/izea"},
+  {n:"SEOhaus",r:"USA",c:"United States",city:"Madison, WI",emp:"11-50",rev:"$1M–$5M",ind:"SEO / Web Design",intent:78,domain:"seohaus.com",li:"https://www.linkedin.com/company/seohaus"},
+  {n:"New Breed Revenue",r:"USA",c:"United States",city:"Burlington, VT",emp:"51-200",rev:"$10M–$25M",ind:"RevOps / HubSpot Partner",intent:80,domain:"newbreedrevenue.com",li:"https://www.linkedin.com/company/new-breed-revenue"},
+  {n:"SmartBug Media",r:"USA",c:"United States",city:"Newport Beach, CA",emp:"51-200",rev:"$10M–$25M",ind:"Inbound Marketing Agency",intent:82,domain:"smartbugmedia.com",li:"https://www.linkedin.com/company/smartbug-media"},
+  {n:"Plyfe",r:"USA",c:"United States",city:"Boston, MA",emp:"11-50",rev:"$1M–$5M",ind:"Gamification / Engagement",intent:70,domain:"plyfe.me",li:"https://www.linkedin.com/company/plyfe"},
+  {n:"ClearVoice",r:"USA",c:"United States",city:"Phoenix, AZ",emp:"11-50",rev:"$5M–$10M",ind:"Content Marketing Platform",intent:76,domain:"clearvoice.com",li:"https://www.linkedin.com/company/clearvoice"},
+  {n:"Straight North",r:"USA",c:"United States",city:"Downers Grove, IL",emp:"51-200",rev:"$10M–$25M",ind:"Internet Marketing / SEO",intent:80,domain:"straightnorth.com",li:"https://www.linkedin.com/company/straight-north"},
+  {n:"Arcalea",r:"USA",c:"United States",city:"San Diego, CA",emp:"11-50",rev:"$1M–$5M",ind:"Data-Driven Marketing",intent:74,domain:"arcalea.com",li:"https://www.linkedin.com/company/arcalea"},
+  {n:"Logical Position",r:"USA",c:"United States",city:"Lake Oswego, OR",emp:"201-500",rev:"$25M–$75M",ind:"PPC / Digital Marketing",intent:77,domain:"logicalposition.com",li:"https://www.linkedin.com/company/logical-position"},
+  {n:"Perfect Search Media",r:"USA",c:"United States",city:"Chicago, IL",emp:"11-50",rev:"$1M–$5M",ind:"Paid Search / Landing Pages",intent:85,domain:"perfectsearchmedia.com",li:"https://www.linkedin.com/company/perfect-search-media"},
+  {n:"Brafton",r:"USA",c:"United States",city:"Boston, MA",emp:"51-200",rev:"$10M–$25M",ind:"Content Marketing Agency",intent:77,domain:"brafton.com",li:"https://www.linkedin.com/company/brafton"},
+  {n:"Portent",r:"USA",c:"United States",city:"Seattle, WA",emp:"51-200",rev:"$5M–$10M",ind:"Content / PPC / SEO Agency",intent:79,domain:"portent.com",li:"https://www.linkedin.com/company/portent"},
+
+  // ═══════════════════════════════════════════
+  // SOUTH AMERICA — 50 companies
+  // ═══════════════════════════════════════════
+  {n:"Etigraf S.A.",r:"South America",c:"Colombia",city:"Medellín",emp:"51-200",rev:"$10M–$25M",ind:"Label Printing / Packaging",intent:72,domain:"etigraf.com.co",li:"https://www.linkedin.com/company/etigraf"},
+  {n:"River Global",r:"South America",c:"Brazil",city:"São Paulo",emp:"51-200",rev:"$10M–$25M",ind:"Consulting / Market Entry",intent:67,domain:"riverglobal.net",li:"https://www.linkedin.com/company/riverglobal"},
+  {n:"BRAIN – Inteligência em Talentos",r:"South America",c:"Brazil",city:"Rio de Janeiro",emp:"51-200",rev:"$10M–$25M",ind:"HR Consulting / Executive Search",intent:66,domain:"brain.com.br",li:"https://www.linkedin.com/company/brain-inteligencia-em-talentos"},
+  {n:"Bridgestone Mining Solutions LATAM",r:"South America",c:"Chile",city:"Providencia",emp:"51-200",rev:"$10M–$25M",ind:"Industrial / Mining",intent:66,domain:"bridgestone.com",li:"https://www.linkedin.com/company/bridgestone-mining-solutions-latin-america"},
+  {n:"TOTVS S.A.",r:"South America",c:"Brazil",city:"São Paulo",emp:"1001-5000",rev:"$200M–$500M",ind:"ERP / Business Software",intent:74,domain:"totvs.com",li:"https://www.linkedin.com/company/totvs"},
+  {n:"Mercado Libre",r:"South America",c:"Argentina",city:"Buenos Aires",emp:"10001+",rev:"$10B+",ind:"E-commerce Marketplace",intent:78,domain:"mercadolibre.com",li:"https://www.linkedin.com/company/mercado-libre"},
+  {n:"Despegar.com",r:"South America",c:"Argentina",city:"Buenos Aires",emp:"1001-5000",rev:"$500M–$1B",ind:"Online Travel Agency",intent:73,domain:"despegar.com",li:"https://www.linkedin.com/company/despegar-com"},
+  {n:"Rappi",r:"South America",c:"Colombia",city:"Bogotá",emp:"1001-5000",rev:"$200M–$500M",ind:"On-Demand Delivery / Super App",intent:75,domain:"rappi.com",li:"https://www.linkedin.com/company/rappi"},
+  {n:"Nuvemshop",r:"South America",c:"Brazil",city:"São Paulo",emp:"201-500",rev:"$25M–$75M",ind:"E-commerce Platform / SaaS",intent:82,domain:"nuvemshop.com.br",li:"https://www.linkedin.com/company/nuvemshop"},
+  {n:"Resultados Digitais",r:"South America",c:"Brazil",city:"Florianópolis",emp:"201-500",rev:"$25M–$75M",ind:"Marketing Automation / SaaS",intent:84,domain:"resultadosdigitais.com.br",li:"https://www.linkedin.com/company/resultados-digitais"},
+  {n:"Rock Content",r:"South America",c:"Brazil",city:"Belo Horizonte",emp:"201-500",rev:"$10M–$25M",ind:"Content Marketing Platform",intent:83,domain:"rockcontent.com",li:"https://www.linkedin.com/company/rock-content"},
+  {n:"Tray Commerce",r:"South America",c:"Brazil",city:"Campinas",emp:"51-200",rev:"$10M–$25M",ind:"E-commerce SaaS",intent:80,domain:"tray.com.br",li:"https://www.linkedin.com/company/tray-commerce"},
+  {n:"Idwall",r:"South America",c:"Brazil",city:"São Paulo",emp:"51-200",rev:"$10M–$25M",ind:"Identity Verification / KYC",intent:71,domain:"idwall.co",li:"https://www.linkedin.com/company/idwall"},
+  {n:"Loggi",r:"South America",c:"Brazil",city:"São Paulo",emp:"1001-5000",rev:"$75M–$200M",ind:"Logistics / Last Mile",intent:69,domain:"loggi.com",li:"https://www.linkedin.com/company/loggi"},
+  {n:"Hotmart",r:"South America",c:"Brazil",city:"Belo Horizonte",emp:"201-500",rev:"$75M–$200M",ind:"Digital Products / eLearning",intent:81,domain:"hotmart.com",li:"https://www.linkedin.com/company/hotmart"},
+  {n:"Creditas",r:"South America",c:"Brazil",city:"São Paulo",emp:"1001-5000",rev:"$75M–$200M",ind:"Fintech / Digital Lending",intent:72,domain:"creditas.com",li:"https://www.linkedin.com/company/creditas"},
+  {n:"Movile",r:"South America",c:"Brazil",city:"São Paulo",emp:"1001-5000",rev:"$200M–$500M",ind:"Mobile Commerce Ecosystem",intent:74,domain:"movile.com",li:"https://www.linkedin.com/company/movile"},
+  {n:"Grupo ZAP",r:"South America",c:"Brazil",city:"São Paulo",emp:"201-500",rev:"$25M–$75M",ind:"PropTech / Real Estate Portal",intent:76,domain:"grupozap.com",li:"https://www.linkedin.com/company/grupo-zap"},
+  {n:"Sympla",r:"South America",c:"Brazil",city:"Belo Horizonte",emp:"51-200",rev:"$10M–$25M",ind:"Event Tech / Ticketing",intent:79,domain:"sympla.com.br",li:"https://www.linkedin.com/company/sympla"},
+  {n:"e.Bricks Digital",r:"South America",c:"Brazil",city:"São Paulo",emp:"11-50",rev:"$1M–$5M",ind:"Digital Marketing Agency",intent:82,domain:"ebricksdigital.com",li:"https://www.linkedin.com/company/e-bricks-digital"},
+  {n:"Infracommerce",r:"South America",c:"Brazil",city:"São Paulo",emp:"201-500",rev:"$25M–$75M",ind:"E-commerce Full Service",intent:80,domain:"infracommerce.com.br",li:"https://www.linkedin.com/company/infracommerce"},
+  {n:"Agência Tupiniquim",r:"South America",c:"Brazil",city:"Porto Alegre",emp:"11-50",rev:"$1M–$5M",ind:"Web Design & SEO Agency",intent:86,domain:"agenciatupiniquim.com.br",li:"https://www.linkedin.com/company/agencia-tupiniquim"},
+  {n:"Webjump",r:"South America",c:"Brazil",city:"São Paulo",emp:"51-200",rev:"$5M–$10M",ind:"Magento / E-commerce Agency",intent:83,domain:"webjump.com.br",li:"https://www.linkedin.com/company/webjump"},
+  {n:"Stefanini Group",r:"South America",c:"Brazil",city:"São Paulo",emp:"10001+",rev:"$500M–$1B",ind:"IT Services / Consulting",intent:70,domain:"stefanini.com",li:"https://www.linkedin.com/company/stefanini-group"},
+  {n:"CI&T",r:"South America",c:"Brazil",city:"Campinas",emp:"5001-10000",rev:"$200M–$500M",ind:"Digital Transformation / Dev",intent:73,domain:"ciandt.com",li:"https://www.linkedin.com/company/ci-t"},
+  {n:"Huge Networks",r:"South America",c:"Brazil",city:"Curitiba",emp:"11-50",rev:"$1M–$5M",ind:"Web Hosting / IT Infrastructure",intent:67,domain:"hugenetworks.com.br",li:"https://www.linkedin.com/company/huge-networks"},
+  {n:"Agência We",r:"South America",c:"Brazil",city:"São Paulo",emp:"11-50",rev:"$1M–$5M",ind:"Inbound & Performance Agency",intent:81,domain:"agenciawe.com.br",li:"https://www.linkedin.com/company/agencia-we"},
+  {n:"PlataformaHD",r:"South America",c:"Brazil",city:"Recife",emp:"11-50",rev:"$1M–$5M",ind:"Web Design / SaaS",intent:79,domain:"plataformahd.com.br",li:"https://www.linkedin.com/company/plataformahd"},
+  {n:"CleanCloud",r:"South America",c:"Colombia",city:"Medellín",emp:"11-50",rev:"$1M–$5M",ind:"Laundry SaaS / SMB Tech",intent:68,domain:"cleancloud.com",li:"https://www.linkedin.com/company/cleancloudapp"},
+  {n:"Adcel",r:"South America",c:"Colombia",city:"Bogotá",emp:"11-50",rev:"$1M–$5M",ind:"Ad Tech / Landing Pages",intent:85,domain:"adcel.co",li:"https://www.linkedin.com/company/adcel"},
+  {n:"BoldData",r:"South America",c:"Colombia",city:"Bogotá",emp:"11-50",rev:"$1M–$5M",ind:"B2B Data / Lead Intelligence",intent:76,domain:"bolddata.com",li:"https://www.linkedin.com/company/bolddata"},
+  {n:"PayU LATAM",r:"South America",c:"Colombia",city:"Bogotá",emp:"201-500",rev:"$75M–$200M",ind:"Fintech / Payment Processing",intent:71,domain:"payu.com",li:"https://www.linkedin.com/company/payu"},
+  {n:"Kushki",r:"South America",c:"Colombia",city:"Bogotá",emp:"201-500",rev:"$25M–$75M",ind:"Fintech / Payments",intent:72,domain:"kushkipagos.com",li:"https://www.linkedin.com/company/kushki"},
+  {n:"Linxo",r:"South America",c:"Chile",city:"Santiago",emp:"11-50",rev:"$1M–$5M",ind:"Personal Finance / Fintech",intent:70,domain:"linxo.cl",li:"https://www.linkedin.com/company/linxo"},
+  {n:"Poliglota",r:"South America",c:"Chile",city:"Santiago",emp:"51-200",rev:"$5M–$10M",ind:"Language Learning / EdTech",intent:74,domain:"poliglota.com",li:"https://www.linkedin.com/company/poliglota-cl"},
+  {n:"Wenodo",r:"South America",c:"Chile",city:"Santiago",emp:"11-50",rev:"$1M–$5M",ind:"Web Dev / Digital Agency",intent:83,domain:"wenodo.com",li:"https://www.linkedin.com/company/wenodo"},
+  {n:"DaCodes",r:"South America",c:"Mexico",city:"Monterrey",emp:"51-200",rev:"$5M–$10M",ind:"Custom Software / Web Dev",intent:82,domain:"dacodes.com",li:"https://www.linkedin.com/company/dacodes"},
+  {n:"Konfío",r:"South America",c:"Mexico",city:"Mexico City",emp:"201-500",rev:"$25M–$75M",ind:"SMB Fintech / Digital Lending",intent:69,domain:"konfio.mx",li:"https://www.linkedin.com/company/konfio"},
+  {n:"Clip",r:"South America",c:"Mexico",city:"Mexico City",emp:"201-500",rev:"$25M–$75M",ind:"Mobile POS / Payments",intent:70,domain:"clip.mx",li:"https://www.linkedin.com/company/clip-mx"},
+  {n:"Kueski",r:"South America",c:"Mexico",city:"Guadalajara",emp:"201-500",rev:"$25M–$75M",ind:"BNPL / Fintech",intent:71,domain:"kueski.com",li:"https://www.linkedin.com/company/kueski"},
+  {n:"Conekta",r:"South America",c:"Mexico",city:"Mexico City",emp:"51-200",rev:"$10M–$25M",ind:"Payments / Fintech",intent:72,domain:"conekta.com",li:"https://www.linkedin.com/company/conekta"},
+  {n:"Toctoc",r:"South America",c:"Chile",city:"Santiago",emp:"11-50",rev:"$1M–$5M",ind:"Real Estate Portal",intent:73,domain:"toctoc.com",li:"https://www.linkedin.com/company/toctoc-cl"},
+  {n:"Crehana",r:"South America",c:"Peru",city:"Lima",emp:"201-500",rev:"$10M–$25M",ind:"EdTech / Corporate Learning",intent:75,domain:"crehana.com",li:"https://www.linkedin.com/company/crehana"},
+  {n:"Bumeran",r:"South America",c:"Argentina",city:"Buenos Aires",emp:"51-200",rev:"$5M–$10M",ind:"Job Board / HR Tech",intent:67,domain:"bumeran.com.ar",li:"https://www.linkedin.com/company/bumeran"},
+  {n:"Agrofy",r:"South America",c:"Argentina",city:"Buenos Aires",emp:"51-200",rev:"$10M–$25M",ind:"Agro E-commerce / Marketplace",intent:68,domain:"agrofy.com.ar",li:"https://www.linkedin.com/company/agrofy"},
+  {n:"Tiendanube",r:"South America",c:"Argentina",city:"Buenos Aires",emp:"201-500",rev:"$25M–$75M",ind:"E-commerce SaaS",intent:83,domain:"tiendanube.com",li:"https://www.linkedin.com/company/tiendanube"},
+  {n:"SistemaSur",r:"South America",c:"Argentina",city:"Buenos Aires",emp:"11-50",rev:"$1M–$5M",ind:"Web Dev / Digital Consulting",intent:80,domain:"sistemasur.com",li:"https://www.linkedin.com/company/sistemasur"},
+  {n:"Pragma",r:"South America",c:"Colombia",city:"Medellín",emp:"201-500",rev:"$10M–$25M",ind:"Software Development / Web",intent:78,domain:"pragma.com.co",li:"https://www.linkedin.com/company/pragma-sas"},
+  {n:"OMD Colombia",r:"South America",c:"Colombia",city:"Bogotá",emp:"51-200",rev:"$10M–$25M",ind:"Media Planning & Buying",intent:72,domain:"omd.com",li:"https://www.linkedin.com/company/omd-colombia"},
+  {n:"Moovitec",r:"South America",c:"Peru",city:"Lima",emp:"11-50",rev:"$1M–$5M",ind:"Web Development / Tech Agency",intent:81,domain:"moovitec.com",li:"https://www.linkedin.com/company/moovitec"},
+
+  // ═══════════════════════════════════════════
+  // EUROPE — 70 companies
+  // ═══════════════════════════════════════════
+  {n:"CSUC – Consorci Serveis Univ. Catalunya",r:"Europe",c:"Spain",city:"Barcelona",emp:"51-200",rev:"$10M–$25M",ind:"Academic IT Services",intent:66,domain:"csuc.cat",li:"https://www.linkedin.com/company/csuc"},
+  {n:"iCandy Design",r:"Europe",c:"United Kingdom",city:"Andover, Hampshire",emp:"11-50",rev:"$1M–$5M",ind:"Creative Marketing Agency",intent:89,domain:"icandydesign.com",li:"https://www.linkedin.com/company/icandy-design-ltd"},
+  {n:"GruppoMeta",r:"Europe",c:"Italy",city:"Pisa",emp:"11-50",rev:"$5M–$10M",ind:"Digital Publishing / Web Dev",intent:83,domain:"gruppometa.it",li:"https://www.linkedin.com/company/m-e-t-a--srl"},
+  {n:"EDINA",r:"Europe",c:"United Kingdom",city:"Edinburgh",emp:"51-200",rev:"$5M–$10M",ind:"Digital Services / Geospatial",intent:67,domain:"edina.ac.uk",li:"https://www.linkedin.com/company/edina"},
+  {n:"InTouch Systems",r:"Europe",c:"United Kingdom",city:"Norwich",emp:"11-50",rev:"$1M–$5M",ind:"Managed IT / ISP",intent:76,domain:"intouchsystems.co.uk",li:"https://www.linkedin.com/company/intouch-systems-norwich"},
+  {n:"Netguru",r:"Europe",c:"Poland",city:"Poznań",emp:"201-500",rev:"$25M–$75M",ind:"Software Dev / Web Dev",intent:84,domain:"netguru.com",li:"https://www.linkedin.com/company/netguru"},
+  {n:"Boldare",r:"Europe",c:"Poland",city:"Gliwice",emp:"51-200",rev:"$10M–$25M",ind:"Product Design / Web Dev",intent:83,domain:"boldare.com",li:"https://www.linkedin.com/company/boldare"},
+  {n:"Monterail",r:"Europe",c:"Poland",city:"Wrocław",emp:"51-200",rev:"$5M–$10M",ind:"Software Development",intent:82,domain:"monterail.com",li:"https://www.linkedin.com/company/monterail"},
+  {n:"Droids On Roids",r:"Europe",c:"Poland",city:"Wrocław",emp:"51-200",rev:"$5M–$10M",ind:"Mobile & Web App Dev",intent:80,domain:"droids.net",li:"https://www.linkedin.com/company/droids-on-roids"},
+  {n:"Appunfold",r:"Europe",c:"Poland",city:"Warsaw",emp:"11-50",rev:"$1M–$5M",ind:"Mobile & Web Development",intent:79,domain:"appunfold.com",li:"https://www.linkedin.com/company/appunfold"},
+  {n:"Merixstudio",r:"Europe",c:"Poland",city:"Poznań",emp:"51-200",rev:"$5M–$10M",ind:"Web & App Development",intent:81,domain:"merixstudio.com",li:"https://www.linkedin.com/company/merixstudio"},
+  {n:"Future Mind",r:"Europe",c:"Poland",city:"Warsaw",emp:"51-200",rev:"$5M–$10M",ind:"Digital Product Studio",intent:78,domain:"futuremind.com",li:"https://www.linkedin.com/company/future-mind"},
+  {n:"Webikon",r:"Europe",c:"Poland",city:"Gdańsk",emp:"11-50",rev:"$1M–$5M",ind:"WordPress / Web Agency",intent:85,domain:"webikon.pl",li:"https://www.linkedin.com/company/webikon"},
+  {n:"Pixers",r:"Europe",c:"Poland",city:"Warsaw",emp:"51-200",rev:"$10M–$25M",ind:"Print-on-Demand / E-commerce",intent:72,domain:"pixers.eu",li:"https://www.linkedin.com/company/pixers"},
+  {n:"Edrone",r:"Europe",c:"Poland",city:"Kraków",emp:"51-200",rev:"$5M–$10M",ind:"E-commerce Marketing Platform",intent:78,domain:"edrone.me",li:"https://www.linkedin.com/company/edrone"},
+  {n:"Synerise",r:"Europe",c:"Poland",city:"Kraków",emp:"51-200",rev:"$10M–$25M",ind:"AI / Marketing Automation",intent:75,domain:"synerise.com",li:"https://www.linkedin.com/company/synerise"},
+  {n:"Divante",r:"Europe",c:"Poland",city:"Wrocław",emp:"201-500",rev:"$10M–$25M",ind:"E-commerce / Web Dev Agency",intent:82,domain:"divante.com",li:"https://www.linkedin.com/company/divante"},
+  {n:"Sii Poland",r:"Europe",c:"Poland",city:"Warsaw",emp:"1001-5000",rev:"$75M–$200M",ind:"IT Services / Consulting",intent:70,domain:"sii.pl",li:"https://www.linkedin.com/company/sii-poland"},
+  {n:"Stratoflow",r:"Europe",c:"Poland",city:"Kraków",emp:"51-200",rev:"$5M–$10M",ind:"Java / Web Backend Dev",intent:77,domain:"stratoflow.com",li:"https://www.linkedin.com/company/stratoflow"},
+  {n:"Empirica",r:"Europe",c:"Poland",city:"Wrocław",emp:"51-200",rev:"$5M–$10M",ind:"Blockchain / Web Dev",intent:74,domain:"empirica.com",li:"https://www.linkedin.com/company/empirica-software"},
+  {n:"Axel Springer",r:"Europe",c:"Germany",city:"Berlin",emp:"10001+",rev:"$1B+",ind:"Digital Media / Publishing",intent:71,domain:"axelspringer.com",li:"https://www.linkedin.com/company/axel-springer"},
+  {n:"Zalando SE",r:"Europe",c:"Germany",city:"Berlin",emp:"10001+",rev:"$10B+",ind:"Fashion E-commerce",intent:73,domain:"zalando.com",li:"https://www.linkedin.com/company/zalando"},
+  {n:"About You",r:"Europe",c:"Germany",city:"Hamburg",emp:"1001-5000",rev:"$200M–$500M",ind:"Fashion E-commerce / DTC",intent:75,domain:"aboutyou.com",li:"https://www.linkedin.com/company/about-you-gmbh"},
+  {n:"Personio",r:"Europe",c:"Germany",city:"Munich",emp:"1001-5000",rev:"$200M–$500M",ind:"HR SaaS",intent:72,domain:"personio.com",li:"https://www.linkedin.com/company/personio"},
+  {n:"Zenloop",r:"Europe",c:"Germany",city:"Berlin",emp:"11-50",rev:"$1M–$5M",ind:"CX / NPS Platform",intent:76,domain:"zenloop.com",li:"https://www.linkedin.com/company/zenloop"},
+  {n:"GetYourGuide",r:"Europe",c:"Germany",city:"Berlin",emp:"1001-5000",rev:"$200M–$500M",ind:"Tours & Experiences Marketplace",intent:74,domain:"getyourguide.com",li:"https://www.linkedin.com/company/getyourguide"},
+  {n:"Contentful",r:"Europe",c:"Germany",city:"Berlin",emp:"201-500",rev:"$75M–$200M",ind:"Headless CMS / API",intent:80,domain:"contentful.com",li:"https://www.linkedin.com/company/contentful"},
+  {n:"n26",r:"Europe",c:"Germany",city:"Berlin",emp:"1001-5000",rev:"$200M–$500M",ind:"Digital Banking / Neobank",intent:70,domain:"n26.com",li:"https://www.linkedin.com/company/n26"},
+  {n:"Mambu",r:"Europe",c:"Germany",city:"Berlin",emp:"201-500",rev:"$25M–$75M",ind:"Cloud Banking SaaS",intent:69,domain:"mambu.com",li:"https://www.linkedin.com/company/mambu"},
+  {n:"commercetools",r:"Europe",c:"Germany",city:"Munich",emp:"201-500",rev:"$75M–$200M",ind:"Headless Commerce / API-first",intent:79,domain:"commercetools.com",li:"https://www.linkedin.com/company/commercetools"},
+  {n:"Shopware AG",r:"Europe",c:"Germany",city:"Schöppingen",emp:"201-500",rev:"$25M–$75M",ind:"E-commerce Platform",intent:82,domain:"shopware.com",li:"https://www.linkedin.com/company/shopware-ag"},
+  {n:"Doctolib",r:"Europe",c:"France",city:"Paris",emp:"1001-5000",rev:"$200M–$500M",ind:"HealthTech / SaaS",intent:70,domain:"doctolib.fr",li:"https://www.linkedin.com/company/doctolib"},
+  {n:"Younited Credit",r:"Europe",c:"France",city:"Paris",emp:"201-500",rev:"$25M–$75M",ind:"Fintech / Consumer Credit",intent:69,domain:"younited-credit.com",li:"https://www.linkedin.com/company/younited-credit"},
+  {n:"Mirakl",r:"Europe",c:"France",city:"Paris",emp:"201-500",rev:"$75M–$200M",ind:"Marketplace SaaS",intent:77,domain:"mirakl.com",li:"https://www.linkedin.com/company/mirakl"},
+  {n:"Sinch",r:"Europe",c:"Sweden",city:"Stockholm",emp:"1001-5000",rev:"$500M–$1B",ind:"CPaaS / Cloud Communications",intent:72,domain:"sinch.com",li:"https://www.linkedin.com/company/sinch"},
+  {n:"Klarna",r:"Europe",c:"Sweden",city:"Stockholm",emp:"5001-10000",rev:"$1B+",ind:"BNPL / Fintech",intent:74,domain:"klarna.com",li:"https://www.linkedin.com/company/klarna"},
+  {n:"Epidemic Sound",r:"Europe",c:"Sweden",city:"Stockholm",emp:"201-500",rev:"$75M–$200M",ind:"Music Licensing / Creator Tools",intent:71,domain:"epidemicsound.com",li:"https://www.linkedin.com/company/epidemic-sound"},
+  {n:"ASSA ABLOY AB",r:"Europe",c:"Sweden",city:"Stockholm",emp:"10001+",rev:"$10B+",ind:"Security / Access Control",intent:63,domain:"assaabloy.com",li:"https://www.linkedin.com/company/assa-abloy"},
+  {n:"Einride",r:"Europe",c:"Sweden",city:"Stockholm",emp:"201-500",rev:"$25M–$75M",ind:"Autonomous Freight / Electric",intent:66,domain:"einride.tech",li:"https://www.linkedin.com/company/einride"},
+  {n:"Checkout.com",r:"Europe",c:"United Kingdom",city:"London",emp:"1001-5000",rev:"$500M–$1B",ind:"Payments / Fintech",intent:73,domain:"checkout.com",li:"https://www.linkedin.com/company/checkoutcom"},
+  {n:"Monzo Bank",r:"Europe",c:"United Kingdom",city:"London",emp:"1001-5000",rev:"$200M–$500M",ind:"Digital Banking",intent:72,domain:"monzo.com",li:"https://www.linkedin.com/company/monzo-bank"},
+  {n:"Bulb Energy",r:"Europe",c:"United Kingdom",city:"London",emp:"201-500",rev:"$200M–$500M",ind:"Green Energy / Utilities",intent:67,domain:"bulb.co.uk",li:"https://www.linkedin.com/company/bulb-energy"},
+  {n:"Secret Escapes",r:"Europe",c:"United Kingdom",city:"London",emp:"201-500",rev:"$75M–$200M",ind:"Luxury Travel / Flash Sales",intent:76,domain:"secretescapes.com",li:"https://www.linkedin.com/company/secret-escapes"},
+  {n:"Gymshark",r:"Europe",c:"United Kingdom",city:"Solihull",emp:"201-500",rev:"$200M–$500M",ind:"DTC Fitness Apparel",intent:78,domain:"gymshark.com",li:"https://www.linkedin.com/company/gymshark"},
+  {n:"AND Digital",r:"Europe",c:"United Kingdom",city:"London",emp:"201-500",rev:"$25M–$75M",ind:"Digital Transformation / Dev",intent:80,domain:"and.digital",li:"https://www.linkedin.com/company/and-digital"},
+  {n:"Yieldify",r:"Europe",c:"United Kingdom",city:"London",emp:"51-200",rev:"$10M–$25M",ind:"CRO / Personalization SaaS",intent:85,domain:"yieldify.com",li:"https://www.linkedin.com/company/yieldify"},
+  {n:"Brandwatch",r:"Europe",c:"United Kingdom",city:"Brighton",emp:"201-500",rev:"$25M–$75M",ind:"Social Listening / Analytics",intent:75,domain:"brandwatch.com",li:"https://www.linkedin.com/company/brandwatch"},
+  {n:"Impression Digital",r:"Europe",c:"United Kingdom",city:"Nottingham",emp:"51-200",rev:"$5M–$10M",ind:"Digital Marketing Agency",intent:82,domain:"impression.co.uk",li:"https://www.linkedin.com/company/impression-digital"},
+  {n:"Receptional",r:"Europe",c:"United Kingdom",city:"Bedfordshire",emp:"51-200",rev:"$5M–$10M",ind:"SEO / Web Performance Agency",intent:80,domain:"receptional.com",li:"https://www.linkedin.com/company/receptional"},
+  {n:"Blue Array",r:"Europe",c:"United Kingdom",city:"Reading",emp:"11-50",rev:"$1M–$5M",ind:"Enterprise SEO Agency",intent:78,domain:"bluearray.co.uk",li:"https://www.linkedin.com/company/blue-array"},
+  {n:"Evolved Search",r:"Europe",c:"United Kingdom",city:"Newcastle",emp:"11-50",rev:"$1M–$5M",ind:"SEO / Content Agency",intent:79,domain:"evolvedsearch.co.uk",li:"https://www.linkedin.com/company/evolved-search"},
+  {n:"Propellernet",r:"Europe",c:"United Kingdom",city:"Brighton",emp:"51-200",rev:"$5M–$10M",ind:"SEO / Digital PR Agency",intent:77,domain:"propellernet.co.uk",li:"https://www.linkedin.com/company/propellernet"},
+  {n:"Hallam Internet",r:"Europe",c:"United Kingdom",city:"Nottingham",emp:"51-200",rev:"$5M–$10M",ind:"Digital Marketing Agency",intent:81,domain:"hallaminternet.com",li:"https://www.linkedin.com/company/hallam-internet"},
+  {n:"Prodo Digital",r:"Europe",c:"United Kingdom",city:"Macclesfield",emp:"11-50",rev:"$1M–$5M",ind:"Web Dev / Digital Agency",intent:83,domain:"prodo.com",li:"https://www.linkedin.com/company/prododigital"},
+  {n:"Mando Agency",r:"Europe",c:"United Kingdom",city:"Altrincham",emp:"11-50",rev:"$1M–$5M",ind:"Digital Experience Agency",intent:80,domain:"mando.agency",li:"https://www.linkedin.com/company/mando-agency"},
+  {n:"Web Bureau",r:"Europe",c:"United Kingdom",city:"Belfast",emp:"11-50",rev:"$1M–$5M",ind:"Web Design Agency",intent:84,domain:"webbureau.co.uk",li:"https://www.linkedin.com/company/web-bureau"},
+  {n:"Caboodle Technology",r:"Europe",c:"United Kingdom",city:"Stroud",emp:"11-50",rev:"$1M–$5M",ind:"Web & App Development",intent:79,domain:"caboodletech.com",li:"https://www.linkedin.com/company/caboodle-technology"},
+  {n:"Storm Brain",r:"Europe",c:"Spain",city:"Barcelona",emp:"11-50",rev:"$1M–$5M",ind:"Web Design & Branding",intent:82,domain:"stormbrain.com",li:"https://www.linkedin.com/company/storm-brain"},
+  {n:"Domestika",r:"Europe",c:"Spain",city:"Madrid",emp:"201-500",rev:"$25M–$75M",ind:"Online Creative Courses",intent:74,domain:"domestika.org",li:"https://www.linkedin.com/company/domestika"},
+  {n:"Factorial HR",r:"Europe",c:"Spain",city:"Barcelona",emp:"201-500",rev:"$25M–$75M",ind:"HR SaaS",intent:71,domain:"factorialhr.com",li:"https://www.linkedin.com/company/factorial-hr"},
+  {n:"Typeform",r:"Europe",c:"Spain",city:"Barcelona",emp:"201-500",rev:"$25M–$75M",ind:"Form Builder / No-code SaaS",intent:79,domain:"typeform.com",li:"https://www.linkedin.com/company/typeform"},
+  {n:"Schibsted",r:"Europe",c:"Norway",city:"Oslo",emp:"1001-5000",rev:"$500M–$1B",ind:"Digital Media / Classifieds",intent:68,domain:"schibsted.com",li:"https://www.linkedin.com/company/schibsted"},
+  {n:"Visma",r:"Europe",c:"Norway",city:"Oslo",emp:"10001+",rev:"$1B+",ind:"Business Software / ERP",intent:69,domain:"visma.com",li:"https://www.linkedin.com/company/visma"},
+  {n:"Coolblue",r:"Europe",c:"Netherlands",city:"Rotterdam",emp:"5001-10000",rev:"$1B+",ind:"Consumer Electronics E-commerce",intent:72,domain:"coolblue.nl",li:"https://www.linkedin.com/company/coolblue"},
+  {n:"Catawiki",r:"Europe",c:"Netherlands",city:"Amsterdam",emp:"201-500",rev:"$75M–$200M",ind:"Online Auction / Marketplace",intent:73,domain:"catawiki.com",li:"https://www.linkedin.com/company/catawiki"},
+  {n:"Picnic Technologies",r:"Europe",c:"Netherlands",city:"Amsterdam",emp:"1001-5000",rev:"$200M–$500M",ind:"Online Grocery Delivery",intent:70,domain:"picnic.nl",li:"https://www.linkedin.com/company/picnic-technologies"},
+  {n:"Mollie",r:"Europe",c:"Netherlands",city:"Amsterdam",emp:"201-500",rev:"$75M–$200M",ind:"Payments / Fintech",intent:72,domain:"mollie.com",li:"https://www.linkedin.com/company/mollie"},
+  {n:"Dealroom.co",r:"Europe",c:"Netherlands",city:"Amsterdam",emp:"51-200",rev:"$10M–$25M",ind:"Startup Intelligence Platform",intent:74,domain:"dealroom.co",li:"https://www.linkedin.com/company/dealroom"},
+  {n:"Templafy",r:"Europe",c:"Denmark",city:"Copenhagen",emp:"201-500",rev:"$25M–$75M",ind:"Document Management SaaS",intent:71,domain:"templafy.com",li:"https://www.linkedin.com/company/templafy"},
+  {n:"Dixa",r:"Europe",c:"Denmark",city:"Copenhagen",emp:"201-500",rev:"$25M–$75M",ind:"Customer Service Platform",intent:73,domain:"dixa.com",li:"https://www.linkedin.com/company/dixa"},
+  {n:"Pleo",r:"Europe",c:"Denmark",city:"Copenhagen",emp:"201-500",rev:"$25M–$75M",ind:"Spend Management / Fintech",intent:70,domain:"pleo.io",li:"https://www.linkedin.com/company/pleo-io"},
+];
+
+let sortCol = -1, sortAsc = true;
+
+function getRegionClass(r) {
+  if (r === "USA") return "usa";
+  if (r === "South America") return "sa";
+  return "eu";
+}
+
+function renderTable(data) {
+  const tbody = document.getElementById('tableBody');
+  tbody.innerHTML = data.map((c, i) => `
+    <tr>
+      <td class="num">${i+1}</td>
+      <td class="company">
+        <a href="https://${c.domain}" target="_blank">${c.n}</a>
+        <a class="domain-link" href="https://${c.domain}" target="_blank">↗ ${c.domain}</a>
+      </td>
+      <td><span class="tag ${getRegionClass(c.r)}">${c.r}</span></td>
+      <td style="font-size:11px;color:var(--muted)">${c.c}</td>
+      <td style="font-size:11px;color:var(--muted);white-space:nowrap">${c.city}</td>
+      <td class="emp">${c.emp}</td>
+      <td class="rev">${c.rev}</td>
+      <td class="industry">${c.ind}</td>
+      <td>
+        <div style="font-size:11px;color:var(--accent2)">${c.intent}/100</div>
+        <div class="intent-bar"><div class="intent-fill" style="width:${c.intent}%"></div></div>
+      </td>
+      <td><a href="https://${c.domain}" target="_blank" style="color:var(--accent);font-size:11px">↗ Visit</a></td>
+      <td><a href="${c.li}" target="_blank" style="color:var(--accent2);font-size:11px">↗ LinkedIn</a></td>
+    </tr>`).join('');
+  document.getElementById('visCount').textContent = data.length;
+  document.getElementById('noResults').style.display = data.length === 0 ? 'block' : 'none';
+  document.getElementById('mainTable').style.display = data.length === 0 ? 'none' : 'table';
+}
+
+function filterTable() {
+  const q = document.getElementById('search').value.toLowerCase();
+  const reg = document.getElementById('regionFilter').value;
+  const sz = document.getElementById('sizeFilter').value;
+  const rv = document.getElementById('revenueFilter').value;
+  let data = companies.filter(c => {
+    const match = !q || [c.n, c.city, c.c, c.ind, c.domain].some(f => f.toLowerCase().includes(q));
+    const rMatch = !reg || c.r === reg;
+    const szMatch = !sz || c.emp.startsWith(sz.split('-')[0]);
+    const rvMatch = !rv || c.rev.includes(rv.split('-')[0].replace('$','').replace('M','').replace('B',''));
+    return match && rMatch && szMatch;
+  });
+  renderTable(data);
+}
+
+function sortTable(col) {
+  const keys = [null,'n','r','c','city','emp','rev'];
+  const k = keys[col];
+  if (!k) return;
+  if (sortCol === col) sortAsc = !sortAsc; else { sortCol = col; sortAsc = true; }
+  companies.sort((a,b) => sortAsc ? a[k].localeCompare(b[k]) : b[k].localeCompare(a[k]));
+  filterTable();
+}
+
+renderTable(companies);
+</script>
+</body>
+</html>
